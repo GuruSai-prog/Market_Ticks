@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: processor
+  kafka:
+    bootstrap-servers: localhost:9092
+    streams:
+      application-id: enhanced-ticks-processor
+      replication-factor: 1
+      state-dir: /tmp/kafka-streams
+
+logging:
+  level:
+    com.example.processor: INFO
+    org.apache.kafka.streams: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+app:
+  topic:
+    ticks:
+      raw: ticks.raw
+      agg: ticks.agg.1m
+      filtered: ticks.filtered
+      anomalies: ticks.anomalies
+
+server:
+  port: 8087

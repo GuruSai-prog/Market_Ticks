@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: ingestor
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      acks: all
+      retries: 3
+      batch-size: 16384
+      linger-ms: 5
+      buffer-memory: 33554432
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+logging:
+  level:
+    com.example.ingestor: INFO
+    org.apache.kafka: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+app:
+  topic:
+    ticks:
+      raw: ticks.raw
+  data:
+    source: simulation  # simulation or polygon
+  symbols: AAPL,MSFT,AMZN,GOOGL,TSLA
+
+polygon:
+  api:
+    key: demo  # Replace with your Polygon API key
+    base-url: https://api.polygon.io
+
+server:
+  port: 8086
